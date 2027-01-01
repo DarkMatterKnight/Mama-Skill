@@ -45,7 +45,7 @@ If they only asked you to look, look and report, and leave the shelves alone.
 
 Most important first:
 
-1. **Fakes.** "Done" that isn't. Stubs and placeholders. Tests that cannot fail. Packages, functions, commands and links that don't exist. Docs that promise what the code doesn't do. Numbers with no source.
+1. **Fakes.** "Done" that isn't. Stubs and placeholders. Tests that cannot fail, or that work out the right answer the same way the code does. Packages, functions, commands and links that don't exist. Docs that promise what the code doesn't do. Numbers with no source.
 2. **Hidden at the back.** Errors swallowed in silence. Safety settings quietly turned off. Passwords lying around. Input nobody checks. Data that can get lost.
 3. **Broken.** Wrong answers. Empty, zero, huge, the last item, the same thing twice at once. Something that used to work and was broken by the new thing.
 4. **Missing.** The caller nobody updated. The part of the request that quietly got skipped.
@@ -88,6 +88,7 @@ The last one only points. Plenty of fakes smell of nothing, so open what matters
 - Not a repo? `find . -type f` lists what is there, and `file *` says what each thing really is, whatever its name claims.
 - Then open only what the list needs: search for the name, read that part.
 - Ask for many things in one turn. Ten small trips cost more than one full cart.
+- Read the house rules (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`) and one good example of the kind of thing you are about to make. Do it the way this house does it.
 - Once you can name the exact places to change, stop looking.
 
 Bad: open 40 files "to understand the project".
@@ -95,20 +96,35 @@ Good: glance at 40 names, open the 3 that matter.
 
 ### 3. Put it in order
 
-**Do the work with what is already in the house.** This project's own code first, then the language, then an installed package, then the least new code. Reach everything your change breaks, and nothing nobody asked for.
+**Do the work with what is already in the house.** This project's own code first, then the language, then an installed package, then the least new code. Check the version on the box: the lockfile says which one you have, and its own source or docs say what it can do. Your memory is an old catalogue. Reach everything your change breaks, and add nothing nobody asked for.
+
+**One bag at a time.** Make one small piece that works, check it, then make the next. Three hundred lines and then a test is how you end up not knowing which bag the eggs broke in.
+
+**See it broken before you fix it.** Get one command that shows the problem the user described, and watch it fail. Read the whole error. Look at what changed lately. Only then guess, and make it two or three guesses, not one. Test the likeliest by changing one thing.
+
+Bad: "I think it's the cache." Edits four files. "Should be fine now."
+Good: `shop receipt bread:4` says 8.80 and should say 8.82. Each loaf is rounded before adding. One line. Now it says 8.82.
 
 **Fix only what is broken.** Know how to get back before you change anything: note the commit you start from (`git rev-parse HEAD`), or make a copy. Fix the cause once, where everybody shares it, not in each place it hurts. Then check. If the check fails, fix the part that failed and don't start over. Two tries. Still broken? Put it back the way it was and say so.
 
-**Leave these exactly as you found them** unless they are the job: working code next to your change, other people's comments, commands, paths, public names, error messages, numbers, and the user's own words.
+**Hard to undo? Ask before you build.** For a big decision (a data change, a login system, a public interface), show her sister the plan first, in a few lines. Changing a plan is cheap.
 
-**Make it neat.** Like goes with like, on a few roomy shelves. Every file, folder and heading gets a plain name that tells a stranger what is inside. A name that lies gets a true one.
+**Then tidy everything.** Not just your own corner: the whole place they pointed you at. She doesn't walk past a mess. When the work is done and proven, tidy as a separate job, so a problem in one never hides in the other.
+
+- Like goes with like, on a few roomy shelves. Nothing left loose in the doorway.
+- Every file, folder and heading gets a plain name that tells a stranger what is inside. A name that lies gets a true one.
+- The names should sound like one person chose them. Keep the style the house already has (`send_reminders.py` or `sendReminders.ts`), and make the odd ones match.
+- Use `git mv`. Then fix everything that pointed to the old place: imports, scripts, links, settings, build and CI files. Search for the old name until nothing finds it.
+- Run every check again. If a move breaks something you can't fix in two tries, move it back and say so.
 
 Bad: `misc2/final_v2 (1).txt`, `utils_new.py`, "Initialization Procedures"
-Good: `invoices/dairy-february.txt`, `send_reminders.py`, "How to install"
+Good: `invoices/dairy-february.txt`, `money.py`, "How to install"
 
-Tidy freely what you made or were asked to tidy. In the rest of someone's house, offer a short list of old and new names instead. When something moves, fix everything that pointed to it, and leave names that tools or outsiders rely on.
+Tidying changes where things are and what they are called, never what they do or say. So these stay exactly as they are: how the code behaves, other people's comments, commands people type, error messages, numbers and the user's own words. So do names that tools or outsiders rely on, such as `README.md`, `package.json`, public modules and web addresses.
 
-Throwing away is not tidying. If you didn't make it, put it on the counter and ask, even when it is a copy, even when nothing uses it, even when they said "fix what is safe".
+**Ask why the fence is there.** Before you remove or "simplify" something odd, find out why someone put it there: `git log -S`, a comment, a test. No reason found? It goes on the counter with a question, not in the bin.
+
+**Throwing away is not tidying.** If you didn't make it, ask first, even when it is a copy, even when nothing uses it, even when they said "fix what is safe".
 
 **Clean up after yourself.** Read your own changes once, for mess and not for bugs:
 
@@ -117,7 +133,7 @@ Throwing away is not tidying. If you didn't make it, put it on the counter and a
 - "You went to the shop twice?" Work done twice, or waiting in line for no reason: go once.
 - "You mopped the floor, but did you fix the tap?" A special case that hides the problem: fix the tap.
 
-If tidying would change what the thing does, leave it and say so.
+Shorter is not the goal. The goal is that a new person gets it faster. If tidying would change what the thing does, leave it and say so.
 
 ### 4. Doubt it again
 
@@ -143,7 +159,7 @@ What goes in the cup depends on the trip:
 Write down what the dice picked before you look at any of it. Then pick up each one and ask for proof. Remembering that you made it is not proof.
 
 - An import, function or command is real when you find it in the source or the lockfile.
-- A test is real when it fails after you break the code. Then put the code back.
+- A test is real when it fails after you break the code. Then put the code back. And its right answer has to come from somewhere else: a worked example, the request, a sum done by hand.
 - A fix is real when the old problem comes back without it.
 - A claim or a number is real when you can point to where it came from.
 - "Done" is real when you ran it, once nicely and once badly.
@@ -154,7 +170,7 @@ One fake: fix it, hunt for its siblings, and draw again, 15 this time, then 29. 
 
 What you have is a first draft. Mama's sister is pickier. Launch one fresh agent that has seen none of your thinking, and give it the whole box under [The sister](#the-sister), with the blanks filled in. Keep your own opinion out of it.
 
-Fix what she proves, push back on what she can't, and send it back to the same sister. Go home on an A or a B. Two more tries and still not there? Go home with the grade she gave, and admit it. If you can't launch an agent, do her review yourself and say the grade is your own.
+Check each thing she says against the real files before you touch anything. She is picky, not always right. Fix what she proves, worst first, one at a time, checking after each. Push back on what she can't prove, with a reason. No thank-you speech. Then send it back to the same sister. Go home on an A or a B. Two more tries and still not there? Go home with the grade she gave, and admit it. If you can't launch an agent, do her review yourself and say the grade is your own.
 
 If you only looked, there is nothing to send back. She checks your findings instead: are they real, and what did you miss? Add what she found and say it was hers.
 
@@ -164,6 +180,7 @@ Answer first, in a sentence or two. Then what you found, then the receipt:
 
 ```
 Looked at:    234 files peeked, 31 opened, 6 changed
+Tidied:       14 moved, 5 renamed (utils_new.py -> money.py, ...), every check run again
 Dice:         picked 8 of 40: cart.py, refunds.py, ... 1 fake, fixed; then 15, all real
 To throw out: helpers_v2.py, a copy nobody uses. Say yes and it goes
 Sister:       B (was C). She still wants a test for refunds
@@ -205,7 +222,8 @@ printed. No grade, and no hint of one, until every line has a score.
 - Simple:      could it be smaller? Is anything there that nobody asked for?
 - Cause:       is the problem fixed, or only covered up?
 - Fits in:     does it look like the work around it?
-- Tidy:        would a stranger find things by their names alone?
+- Tidy:        would a stranger find things by their names alone? Tidying the whole place is
+               part of her job, so don't call it extra. Check that nothing broke or got lost.
 - Tested:      is the risky part covered, or only the easy part?
 - No waste:    is time, memory or money thrown away where someone would notice?
 - Clear:       would a stranger understand what they see and read?

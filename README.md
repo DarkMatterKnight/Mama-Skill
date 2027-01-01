@@ -63,7 +63,7 @@ Reading is where most of an AI's budget goes. So she looks first and opens only 
 
 ### She puts it in order
 
-She fixes what's broken and only what's broken, then tidies up. Like goes with like, and every name says what's inside. No more `final_v2 (1)`.
+First she sees the problem with her own eyes, then she fixes it. Then she tidies *everything*, not just her own corner. Like goes with like, and every name says what's inside. No more `final_v2 (1)`. She never throws anything out without asking.
 
 <img src="pictures/3-put-in-order.svg" width="480" alt="A heap of boxes called misc2, new_new and final(1) becomes shelves labelled invoices, photos and recipes.">
 
@@ -96,7 +96,7 @@ We gave the same two jobs to Claude with mama and to Claude without her. A third
 | **Same audit:** broken docs, an example that couldn't be installed | missed | **found and fixed** |
 | **Cost** | $0.17 and $1.52 | $0.47 and $3.31 |
 
-One run of each, so take it as a good sign and not as proof. She is careful, not cheap.
+One run of each, on an earlier version of her, so take it as a good sign and not as proof. She is careful, not cheap.
 
 ## Why she does it this way
 
@@ -109,4 +109,8 @@ There is a reason behind each habit:
 - **AIs can't pick at random.** So [real dice](https://arxiv.org/abs/2601.05414) do it.
 - **Fresh eyes help.** AIs are [bad at catching their own mistakes](https://arxiv.org/abs/2310.01798) just by thinking again.
 
-The way the prompt is written owes a lot to [caveman](https://github.com/JuliusBrussee/caveman) and [ponytail](https://github.com/DietrichGebert/ponytail): one character you get in a second, rules with good and bad examples, and a joke that never touches the facts.
+She learned from the neighbours too:
+
+- [caveman](https://github.com/JuliusBrussee/caveman) and [ponytail](https://github.com/DietrichGebert/ponytail): one character you get in a second, good and bad examples, and a joke that never touches the facts.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) and [superpowers](https://github.com/obra/superpowers): see it fail before you fix it, and change one thing at a time.
+- [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills): small steps, real docs instead of memory, and asking why something is there before you move it.
