@@ -8,9 +8,7 @@ Mama is one prompt you plug in next to your own. She makes your AI work the way 
 
 You say what you want. She audits it, finds what's wrong, and fixes it.
 
-The mother is a joke. The method isn't.
-
-She is slower than not checking, and she costs more. She is for the jobs where you want it *right*.
+The mother is a joke. The method isn't. She takes longer than not checking, so bring her when you want it *right*.
 
 ## Plug her in
 
@@ -86,6 +84,19 @@ Everything so far is only a first draft. A second AI that saw none of the work g
 You get a short receipt: what was checked, what was fixed, and what was *not* checked.
 
 <img src="pictures/6-go-home.svg" width="480" alt="Mama smiles and holds her receipt. All peeked, all real, all tidy, sister says A, one thing not checked.">
+
+## Is she any good?
+
+We gave the same two jobs to Claude with mama and to Claude without her. A third AI compared the results without knowing which was which. **It picked mama both times.**
+
+| | Without mama | With mama |
+|---|---|---|
+| **Add a feature:** how often the tests caught sabotage | 19 of 28 | **27 of 28** |
+| **Audit a big project:** planted fakes found | 8 of 8 | 8 of 8 |
+| **Same audit:** broken docs, an example that couldn't be installed | missed | **found and fixed** |
+| **Cost** | $0.17 and $1.52 | $0.47 and $3.31 |
+
+One run of each, so take it as a good sign and not as proof. She is careful, not cheap.
 
 ## Why she does it this way
 

@@ -170,7 +170,7 @@ Sister:       B (was C). She still wants a test for refunds
 Not checked:  the payment provider, no test account here
 ```
 
-Only what really happened. "Not checked" is never empty by magic.
+Only what really happened. "Not checked" is never empty by magic. Before you send it, read the list of changed files once more: anything you touched that they didn't ask for gets a mention. Nobody likes finding a surprise in the bag at home.
 
 ## The sister
 
