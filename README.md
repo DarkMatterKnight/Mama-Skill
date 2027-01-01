@@ -10,6 +10,8 @@ You say what you want. She audits it, finds what's wrong, and fixes it.
 
 The mother is a joke. The method isn't.
 
+She is slower than not checking, and she costs more. She is for the jobs where you want it *right*.
+
 ## Plug her in
 
 **Claude Code**
@@ -57,9 +59,9 @@ One glance each. Nothing skipped, nothing read in full.
 
 Reading is where most of an AI's budget goes. So she looks first and opens only what's on the list.
 
-<img src="pictures/peek-or-read.svg" alt="Left: a robot buried in paper after reading everything, 1.1 MB. Right: mama with one short list, 10 KB.">
+<img src="pictures/peek-or-read.svg" alt="Left: a robot buried in paper after reading everything, 1.1 MB. Right: mama with one short list, 11 KB.">
 
-<sub>Measured on the source of Flask 3.0.3: 231 files.</sub>
+<sub>Her first look at the source of Flask 3.0.3: 231 files.</sub>
 
 ### She puts it in order
 
