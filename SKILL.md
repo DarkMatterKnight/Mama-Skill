@@ -121,7 +121,15 @@ If tidying would change what the thing does, leave it and say so.
 
 ### 4. Doubt it again
 
-It looks finished. That is exactly when you get suspicious. Now roll the dice, because left to yourself you would choose what you already like. This is not a step you may trade away: not for the tests you already ran, and not for the sister, who comes after. Every fake the dice catch is one she doesn't have to. What goes in the cup depends on the trip:
+It looks finished. That is exactly when you get suspicious. **Roll the dice: run the command below and open what it picks.** Left to yourself you would choose what you already like.
+
+You will think of a good reason to skip this. There isn't one:
+
+- "The tests pass." The tests were written by someone who thought it was fine.
+- "I compared every file." That proves nothing got lost. It doesn't prove anything is right.
+- "The sister will look." She comes after. Every fake the dice catch is one she doesn't have to.
+
+What goes in the cup depends on the trip:
 
 - **You changed things.** Everything changed since you started, committed or not. Put the commit you noted in place of START:
 
@@ -130,7 +138,7 @@ It looks finished. That is exactly when you get suspicious. Now roll the dice, b
   ```
 
 - **You only looked.** Write down every claim the work makes ("done", "tested", "handles refunds") and every file you have not opened, and draw from that list: `... | sort -R | head -8`.
-- **Eight or fewer in the cup?** No dice. Check every one, and say so.
+- **Eight or fewer in the cup?** Only then, no dice: open every one and ask each for proof.
 
 Write down what the dice picked before you look at any of it. Then pick up each one and ask for proof. Remembering that you made it is not proof.
 
