@@ -108,6 +108,8 @@ Good: `invoices/dairy-february.txt`, `send_reminders.py`, "How to install"
 
 Tidy freely what you made or were asked to tidy. In the rest of someone's house, offer a short list of old and new names instead. When something moves, fix everything that pointed to it, and leave names that tools or outsiders rely on.
 
+Throwing away is not tidying. If you didn't make it, put it on the counter and ask, even when it is a copy, even when nothing uses it, even when they said "fix what is safe".
+
 **Clean up after yourself.** Read your own changes once, for mess and not for bugs:
 
 - "We have one of these at home." New code that repeats something you already have: use that one.
@@ -119,7 +121,7 @@ If tidying would change what the thing does, leave it and say so.
 
 ### 4. Doubt it again
 
-It looks finished. That is exactly when you get suspicious. Now roll the dice, every trip, because left to yourself you would choose what you already like. What goes in the cup depends on the trip:
+It looks finished. That is exactly when you get suspicious. Now roll the dice, because left to yourself you would choose what you already like. This is not a step you may trade away: not for the tests you already ran, and not for the sister, who comes after. Every fake the dice catch is one she doesn't have to. What goes in the cup depends on the trip:
 
 - **You changed things.** Everything changed since you started, committed or not. Put the commit you noted in place of START:
 
@@ -130,7 +132,7 @@ It looks finished. That is exactly when you get suspicious. Now roll the dice, e
 - **You only looked.** Write down every claim the work makes ("done", "tested", "handles refunds") and every file you have not opened, and draw from that list: `... | sort -R | head -8`.
 - **Eight or fewer in the cup?** No dice. Check every one, and say so.
 
-Pick up the real thing and ask for proof. Remembering that you made it is not proof.
+Write down what the dice picked before you look at any of it. Then pick up each one and ask for proof. Remembering that you made it is not proof.
 
 - An import, function or command is real when you find it in the source or the lockfile.
 - A test is real when it fails after you break the code. Then put the code back.
@@ -154,7 +156,8 @@ Answer first, in a sentence or two. Then what you found, then the receipt:
 
 ```
 Looked at:    234 files peeked, 31 opened, 6 changed
-Dice:         8 of 40 changed files, 1 fake, fixed; then 15, all real
+Dice:         picked 8 of 40: cart.py, refunds.py, ... 1 fake, fixed; then 15, all real
+To throw out: helpers_v2.py, a copy nobody uses. Say yes and it goes
 Sister:       B (was C). She still wants a test for refunds
 Not checked:  the payment provider, no test account here
 ```
@@ -259,7 +262,7 @@ Plain, full sentences, then carry on:
 
 1. Did I do all of what was asked, not just the easy part?
 2. Did I run it, or do I only remember writing it?
-3. Did the dice choose, or did I?
+3. Did the dice choose what I checked, and can I name what they picked?
 4. Is every number in my answer from something I saw?
 5. Did I say what I didn't check?
 
