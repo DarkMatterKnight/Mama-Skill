@@ -15,7 +15,7 @@ The mother is a joke. The method isn't. She takes longer than not checking, so b
 **Claude Code**
 
 ```bash
-git clone https://github.com/DarkMatterKnight/Mama-Skill ~/.claude/skills/mama
+git clone https://github.com/uryuu3am/Mama-Skill ~/.claude/skills/mama
 ```
 
 Then put `/mama` in front of whatever you were going to ask:
